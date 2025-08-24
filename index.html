@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — Finance Notebook</title>
+  <style>
+    :root{--bg:#0b0e14;--fg:#e6e6e6;--muted:#96a0b5;--accent:#66d9ef;--card:#111622;--border:#1b2335}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,"Helvetica Neue",Arial}
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{position:sticky;top:0;background:rgba(11,14,20,.85);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--border);z-index:10}
+    nav{max-width:1100px;margin:0 auto;display:flex;gap:20px;align-items:center;padding:10px 16px}
+    nav .spacer{flex:1}
+    nav a{padding:8px 10px;border-radius:10px}
+    nav a.active, nav a:hover{background:var(--card)}
+    main{max-width:1100px;margin:0 auto;padding:20px 16px 80px}
+    section{margin:32px 0;padding:20px;border:1px solid var(--border);border-radius:16px;background:var(--card)}
+    h1,h2{margin:0 0 12px}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .col-12{grid-column:span 12}
+    .col-6{grid-column:span 12}
+    @media(min-width:900px){.col-6{grid-column:span 6}}
+    .card{padding:16px;border:1px solid var(--border);border-radius:14px;background:#0e1422}
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:4px 10px;border:1px solid var(--border);border-radius:999px;background:#0f1627;color:#c9d4ee;font-size:12px}
+    footer{max-width:1100px;margin:40px auto 80px;color:var(--muted);padding:0 16px}
+    code{background:#0f1524;border:1px solid var(--border);padding:2px 6px;border-radius:6px}
+  </style>
+</head>
+<body>
+<header>
+  <nav>
+    <strong>📈 Your Name</strong>
+    <span class="spacer"></span>
+    <a href="#home">Home</a>
+    <a href="#watchlist">Watchlist</a>
+    <a href="#calendar">Calendar</a>
+    <a href="#projects">Projects</a>
+    <a href="#posts">Posts</a>
+    <a href="#resume">Resume</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home">
+    <h1>Finance Notebook</h1>
+    <p class="muted">Live watchlists, macro calendar, and a portfolio of projects. Built as a static site so it runs anywhere (GitHub Pages, Netlify, Vercel).</p>
+    <div class="grid">
+      <div class="col-6 card">
+        <h2>Links</h2>
+        <ul>
+          <li>Substack: <a href="https://your-substack.substack.com" target="_blank" rel="noopener">your-substack.substack.com</a></li>
+          <li>GitHub: <a href="https://github.com/your-username" target="_blank" rel="noopener">github.com/your-username</a></li>
+          <li>LinkedIn: <a href="#" target="_blank" rel="noopener">linkedin.com/in/your-handle</a></li>
+        </ul>
+        <p class="muted">Tip: keep a short, factual disclaimer here.</p>
+      </div>
+      <div class="col-6 card">
+        <h2>About</h2>
+        <p>Brief profile: interests, tools (Excel, SQL, Python), focus areas (macro, options, FSA). Add a 2–3 sentence elevator pitch.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="watchlist">
+    <div class="pill">TradingView Watchlist</div>
+    <h2>Market Overview</h2>
+    <p class="muted">Edit the symbols below to match your watchlist. Works client-side with no API keys.</p>
+    <!-- TradingView Market Overview Widget BEGIN -->
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener" target="_blank"><span class="blue-text">Track all markets on TradingView</span></a></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js" async>
+      {
+        "colorTheme": "dark",
+        "dateRange": "12M",
+        "showChart": true,
+        "locale": "en",
+        "width": "100%",
+        "height": "620",
+        "isTransparent": true,
+        "showSymbolLogo": true,
+        "tabs": [
+          {
+            "title": "Indices",
+            "symbols": [
+              {"s": "FOREXCOM:SPXUSD", "d": "S&P 500"},
+              {"s": "CME_MINI:NQ1!", "d": "Nasdaq 100"},
+              {"s": "TVC:VIX", "d": "VIX"},
+              {"s": "INDEX:TSX", "d": "S&P/TSX"}
+            ]
+          },
+          {
+            "title": "FX",
+            "symbols": [
+              {"s": "FX_IDC:USDCAD", "d": "USD/CAD"},
+              {"s": "FX_IDC:USDJPY", "d": "USD/JPY"},
+              {"s": "FX_IDC:EURUSD", "d": "EUR/USD"}
+            ]
+          },
+          {
+            "title": "Commodities",
+            "symbols": [
+              {"s": "NYMEX:CL1!", "d": "WTI"},
+              {"s": "COMEX:GC1!", "d": "Gold"},
+              {"s": "COMEX:HG1!", "d": "Copper"}
+            ]
+          },
+          {
+            "title": "Crypto",
+            "symbols": [
+              {"s": "BINANCE:BTCUSDT", "d": "BTC"},
+              {"s": "BINANCE:ETHUSDT", "d": "ETH"}
+            ]
+          }
+        ]
+      }
+      </script>
+    </div>
+    <!-- TradingView Market Overview Widget END -->
+  </section>
+
+  <section id="calendar">
+    <div class="pill">Economic Calendar</div>
+    <h2>Upcoming Macro Events</h2>
+    <p class="muted">This is TradingView’s Economic Calendar widget. Filter by country and importance in the widget options.</p>
+    <!-- TradingView Economic Calendar Widget BEGIN -->
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener" target="_blank"><span class="blue-text">Economic calendar by TradingView</span></a></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-events.js" async>
+      {
+        "colorTheme": "dark",
+        "isTransparent": true,
+        "width": "100%",
+        "height": "520",
+        "locale": "en",
+        "importanceFilter": "-1,0,1",
+        "currencyFilter": "USD,CAD"
+      }
+      </script>
+    </div>
+    <!-- TradingView Economic Calendar Widget END -->
+  </section>
+
+  <section id="projects">
+    <div class="pill">Projects</div>
+    <h2>Case Studies</h2>
+    <div class="grid">
+      <div class="col-6 card">
+        <h3>Retail CCC Analyzer</h3>
+        <p class="muted">Excel/Sheets model that computes DIO, DSO, DPO and CCC with scenario toggles. <a href="#">View repo</a> · <a href="#">Download</a></p>
+      </div>
+      <div class="col-6 card">
+        <h3>Options Greeks Sandbox</h3>
+        <p class="muted">Black–Scholes inputs with live greeks and P/L charting. <a href="#">View repo</a> · <a href="#">Live demo</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="posts">
+    <div class="pill">Substack</div>
+    <h2>Latest Writing</h2>
+    <p class="muted">Option A: paste a single-post embed here (Substack → your post → Share → Embed). Option B: paste your Substack signup form embed (Settings → Growth → Embed signup form).</p>
+    <!-- Paste your Substack embed code between the divs below -->
+    <div class="card" style="min-height:160px;display:flex;align-items:center;justify-content:center;">
+      <em class="muted">Your Substack embed will appear here.</em>
+    </div>
+  </section>
+
+  <section id="resume">
+    <div class="pill">Resume</div>
+    <h2>Resume / CV</h2>
+    <p class="muted">Link a PDF hosted in this repo (e.g., <code>assets/resume.pdf</code>) so it’s always available: <a href="assets/resume.pdf" target="_blank" rel="noopener">Open resume.pdf</a></p>
+  </section>
+</main>
+
+<footer>
+  <p>© <span id="y"></span> Your Name. Built with static HTML and TradingView widgets. <span class="muted">No investment advice.</span></p>
+</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear()</script>
+</body>
+</html>
